@@ -20,12 +20,35 @@ The goal for this first project on the Nanodegree is to create a pipelines which
 ### 1. Converting image to grayscale
 Converting an image to grayscale has several pros. Luminance is far more important at identifying features in images than chrominance. It also makes it way less complex as we work with only one plane instead of the full RGB planes. While I have no doubt we'll be working with full-color images on the future, for this first project we don't need that.
 
-1. Converting image to grayscale
-2. Gaussian blur pre-canny
-3. Canny edge conversion
-4. Mask are of interest
-5. Hough transform
-6. Lines post-processing
+      image = mpimg.imread('test_images/' + imageName)
+      grayImage = grayscale(image)
+
+
+![Image]((https://cloud.githubusercontent.com/assets/1965750/23597928/6b1322be-01fc-11e7-975a-6c7e76667063.jpg)
+
+### 2. Gaussian blur
+Gaussian blur is a filter which smooths our image. It's an important part of the pre-processing stage because it helps reduce the image noise.
+
+It's important to know that an odd-sized filter is needed for the Gaussian blur to work.
+
+      gaussianImage = gaussian_blur(grayImage, 5)
+    
+### 3. Canny edge conversion
+Canny edge conversion is the first step on starting to look for the lines. Given a low and high threshold, the algorithm first detects strong edge (strong gradient) above the high threshold and include those. Then pixels between the low and high threshold will be included only if they are part of a line of strong edges (higher than high threshold).
+
+The algorithm returns a binary image with the edges on white and everything else on black.
+
+     cannyImage = canny(gaussianImage, 200, 257)
+
+### 4. Mask area of interest
+
+     ysize = image.shape[0]
+     xsize = image.shape[1]
+     vertices = np.array([[(140,ysize),(xsize-50, ysize), (xsize/2+20, ysize/2+40), (xsize/2-20, ysize/2+40)]], dtype=np.int32)
+     maskedImage = region_of_interest(cannyImage, vertices)
+
+### 5. Hough transform
+### 6. Lines post-processing
 
 
 
