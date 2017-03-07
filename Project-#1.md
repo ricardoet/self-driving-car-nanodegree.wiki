@@ -71,10 +71,25 @@ On the actual pipeline I obviously processed the output from canny edges to the 
 ### 6. Lines post-processing
 
 ## Potential Shortcomings
+There's a ton of potential shortcomings on my algorithm, no wonder in real life we use DNN and not straightforward programming for this. Here are the top 3 potential shortcomings I found:
 
+### 1. Change in road color
+One of the obvious potential shortcomings (as we can see if we try to process the challenge video) is change of color in the road as our fine-tuning won't work because either it's too general and it fails to successfully identify only the lanes or it's too specific and fails to get the lanes on different conditions.
+
+### 2. Difference in lighting day/night
+Difference in lighting is another possible shortcoming. For this project we worked with 2 videos recorded in broad daylight. Identifying lanes at night would be much harder because of the smaller contrast (gradient). Canny edge conversion would have to be really fine-tuned and working with the car headlights would definitely be much harder.
+
+### 3. Sharper edges misinterpretation
+Getting close to a sharp curve/edge would definitely cause problems on the current algorithm. As we get closer and closer to, for example, a 90° turn, the lenght of the lane detected would get smaller and smaller until the cars gets right before the curve. At this point the algorithm will just stop working and identify lines at the end of the road or something else.
 
 ## Possible Improvements
+As on the shortcomings, there's naturally a bunch of possible improvements I could make to make this algorithm better at recognizing lane lines. Here's my top 3:
 
+### 1.
+
+### 2.
+
+### 3.
 
 
 
